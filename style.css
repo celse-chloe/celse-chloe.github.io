@@ -1046,13 +1046,26 @@ body {
 .hero-illustration,
 .project-image {
     border: none;
+    border-radius: 0;
     box-shadow: none;
 
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 45%,
-        transparent 100%
-    );
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 22%,
+            black 78%,
+            transparent 100%
+        );
+
+    mask-composite: intersect;
 }
 
 /* Missions de stage */
