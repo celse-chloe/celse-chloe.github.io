@@ -978,3 +978,94 @@ footer a:hover {
         transition: none !important;
     }
 }
+
+/* =========================================
+   COFFEE COZY - CONTOURS FONDUS
+   ========================================= */
+
+body {
+    background: #3B2C25;
+    color: #F0DFCC;
+}
+
+/* Cartes aux contours doux */
+
+.skill-card,
+.project-card,
+.about-card,
+.cv-card,
+.contact-card {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(130, 98, 78, 0.45) 0%,
+        rgba(103, 76, 61, 0.30) 65%,
+        rgba(103, 76, 61, 0.05) 100%
+    );
+
+    border: 1px solid rgba(186, 148, 115, 0.10);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 25px rgba(130, 98, 78, 0.12),
+        inset 0 0 20px rgba(59, 44, 37, 0.25);
+}
+
+/* Icônes avec halo diffus */
+
+.card-icon,
+.about-icon {
+    background: radial-gradient(
+        circle,
+        rgba(186, 148, 115, 0.25),
+        transparent 75%
+    );
+
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+/* Effet lumineux au survol */
+
+.skill-card:hover,
+.project-card:hover,
+.contact-card:hover {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(130, 98, 78, 0.60),
+        rgba(103, 76, 61, 0.05)
+    );
+
+    border-color: rgba(186, 148, 115, 0.20);
+    box-shadow: 0 0 30px rgba(186, 148, 115, 0.15);
+    transform: translateY(-5px);
+}
+
+/* Illustrations aux contours fondus */
+
+.hero-illustration,
+.project-image {
+    border: none;
+    box-shadow: none;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        transparent 100%
+    );
+}
+
+/* Missions de stage */
+
+.about-card ul li {
+    background: rgba(130, 98, 78, 0.15);
+    border: 1px solid rgba(186, 148, 115, 0.08);
+    border-radius: 15px;
+}
+
+/* Badges technologiques */
+
+.tags span {
+    background: rgba(186, 148, 115, 0.10);
+    border: 1px solid rgba(186, 148, 115, 0.08);
+}
