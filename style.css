@@ -1,3 +1,35 @@
+
+/* =========================================
+   PORTFOLIO CHLOÉ CELSE
+   Thème : Coffee Cozy
+   ========================================= */
+
+
+/* 1. PALETTE DE COULEURS */
+
+:root {
+    --espresso: #3B2C25;
+    --chocolat: #674C3D;
+    --moka: #82624E;
+    --caramel: #BA9473;
+    --cappuccino: #D4B89C;
+    --latte: #F0DFCC;
+    --navigation: #49372D;
+
+    --ombre: rgba(20, 12, 8, 0.25);
+}
+
+
+/* 2. PARAMÈTRES GÉNÉRAUX */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
     scroll-padding-top: 100px;
 }
 
@@ -107,21 +139,21 @@ nav ul li a:hover::after {
     width: 100%;
 }
 
+
 /* 4. PAGE D'ACCUEIL */
 
 .hero {
-    display: flex;
-    flex-direction: column;
+    min-height: 85vh;
+
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
     align-items: center;
-    gap: 30px;
-    min-height: auto;
-    padding: 30px 0 60px;
+    gap: 60px;
+
+    padding: 70px 0;
 }
 
 .hero-content {
-    width: 100%;
-    max-width: 850px;
-    text-align: center;
     animation: fadeIn 1s ease both;
 }
 
@@ -141,7 +173,7 @@ nav ul li a:hover::after {
 }
 
 .hero h1 span {
-    display: inline;
+    display: block;
     color: var(--cappuccino);
     font-style: italic;
 }
@@ -173,7 +205,6 @@ nav ul li a:hover::after {
 
 .hero-buttons {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
 }
@@ -219,10 +250,10 @@ nav ul li a:hover::after {
     box-shadow: 0 8px 20px var(--ombre);
 }
 
+
+/* 6. ILLUSTRATION PRINCIPALE */
+
 .hero-visual {
-    order: -1;
-    width: 100%;
-    max-width: 1000px;
     animation: fadeIn 1.4s ease both;
 }
 
@@ -241,18 +272,19 @@ nav ul li a:hover::after {
 }
 
 .hero-illustration {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    background-image: url("images/accueil.png");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    min-height: 440px;
+    border-radius: 25px;
+    border: 1px solid var(--moka);
+
+    background-image:
+        url("images/accueil.png"),
+        radial-gradient(
+            circle at center,
+            #82624E,
+            #49372D
+        );
+
+    box-shadow: 0 15px 40px var(--ombre);
 }
 
 .placeholder-icon {
@@ -321,6 +353,63 @@ nav ul li a:hover::after {
     animation-delay: 2s;
 }
 
+
+/* 8. SECTIONS GÉNÉRALES */
+
+.section {
+    padding: 80px 0;
+    border-top: 1px solid var(--moka);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: normal;
+    margin-bottom: 15px;
+    color: var(--cappuccino);
+}
+
+.section-heading p:not(.eyebrow) {
+    font-size: 15px;
+    color: var(--latte);
+}
+
+
+/* 9. SECTION À PROPOS */
+
+.about-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+
+    padding: 40px;
+    border-radius: 18px;
+
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    box-shadow: 0 8px 25px var(--ombre);
+}
+
+.about-icon {
+    flex-shrink: 0;
+    font-size: 50px;
+    padding: 20px;
+    background: var(--navigation);
+    border-radius: 15px;
+}
+
+.about-card h3 {
+    color: var(--cappuccino);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-card p {
     margin-bottom: 18px;
     line-height: 1.9;
 }
@@ -425,6 +514,30 @@ nav ul li a:hover::after {
     line-height: 1.8;
 }
 
+
+/* 11. BADGES TECHNOLOGIQUES */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tags span {
+    display: inline-block;
+
+    padding: 5px 10px;
+    background: var(--navigation);
+    color: var(--cappuccino);
+
+    border: 1px solid var(--moka);
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: background 0.3s ease;
+}
 
 .tags span:hover {
     background: var(--espresso);
@@ -534,6 +647,7 @@ nav ul li a:hover::after {
     margin-top: 35px;
 }
 
+
 /* 13. CURRICULUM VITAE */
 
 .cv-card {
@@ -614,6 +728,8 @@ nav ul li a:hover::after {
     font-size: 14px;
 }
 
+
+/* 15. PIED DE PAGE */
 
 footer {
     background: var(--navigation);
@@ -708,6 +824,78 @@ footer a:hover {
 }
 
 
+/* 17. ADAPTATION AUX TABLETTES */
+
+@media screen and (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    main {
+        padding: 0 25px;
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 35px;
+        padding: 60px 0;
+    }
+
+    .hero-illustration {
+        min-height: 350px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-card {
+        padding: 30px;
+        gap: 20px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+
+/* 18. ADAPTATION AUX TÉLÉPHONES */
+
+@media screen and (max-width: 600px) {
+
+    main {
+        padding: 0 18px;
+    }
+
+    nav ul {
+        gap: 10px 15px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
     .hero {
         padding: 40px 0;
         text-align: center;
@@ -729,6 +917,9 @@ footer a:hover {
         justify-content: center;
     }
 
+    .hero-illustration {
+        min-height: 280px;
+    }
 
     .skills-grid,
     .projects-grid,
@@ -788,7 +979,21 @@ footer a:hover {
     }
 }
 
+/* =========================================
+   COFFEE COZY - CONTOURS FONDUS
+   ========================================= */
 
+body {
+    background: #3B2C25;
+    color: #F0DFCC;
+}
+
+/* Cartes aux contours doux */
+
+.skill-card,
+.project-card,
+.about-card,
+.cv-card,
 .contact-card {
     background: radial-gradient(
         ellipse at center,
@@ -838,6 +1043,7 @@ footer a:hover {
 
 /* Illustrations aux contours fondus */
 
+.hero-illustration,
 .project-image {
     border: none;
     border-radius: 0;
@@ -898,18 +1104,4 @@ footer a:hover {
     left: 0;
     color: #BA9473;
     font-size: 20px;
-}
-
-
-/* 20. BANNIÈRE D'ACCUEIL : FONDU LÉGER */
-.hero-illustration {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent), linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent), linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
-    mask-composite: intersect;
-}
-
-.hero-illustration .placeholder-icon,
-.hero-illustration .coffee {
-    display: none;
 }
