@@ -1,67 +1,980 @@
-body {
-    background-color: #080B14;
-    color: #E2E8F0;
-    font-family: Arial, sans-serif;
-    text-align: center;
+
+/* =========================================
+   PORTFOLIO CHLOÉ CELSE
+   Thème : Coffee Cozy
+   ========================================= */
+
+
+/* 1. PALETTE DE COULEURS */
+
+:root {
+    --espresso: #3B2C25;
+    --chocolat: #674C3D;
+    --moka: #82624E;
+    --caramel: #BA9473;
+    --cappuccino: #D4B89C;
+    --latte: #F0DFCC;
+    --navigation: #49372D;
+
+    --ombre: rgba(20, 12, 8, 0.25);
+}
+
+
+/* 2. PARAMÈTRES GÉNÉRAUX */
+
+* {
     margin: 0;
-    padding: 40px;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-h1 {
-    color: #A855F7;
-    font-size: 36px;
-    text-shadow: 0 0 15px #A855F7;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
-h2 {
-    color: #38BDF8;
-    font-size: 28px;
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        var(--espresso),
+        #49372D
+    );
+    color: var(--latte);
+    line-height: 1.8;
+    min-height: 100vh;
 }
 
-p {
-    font-size: 18px;
-    line-height: 1.6;
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    line-height: 1.3;
 }
 
-/* Barre de navigation */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--cappuccino);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--caramel);
+    color: var(--espresso);
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 40px;
+}
+
+
+/* 3. BARRE DE NAVIGATION */
 
 header {
-    background-color: #111827;
-    border-bottom: 1px solid #A855F7;
-    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navigation);
+    border-bottom: 1px solid var(--moka);
+    box-shadow: 0 4px 20px var(--ombre);
 }
 
 nav {
+    max-width: 1350px;
+    margin: auto;
+    padding: 20px 40px;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 25px;
 }
 
 .logo {
-    color: #A855F7;
-    font-size: 28px;
+    font-family: Georgia, serif;
+    font-size: 26px;
     font-weight: bold;
-    text-shadow: 0 0 10px #A855F7;
+    color: var(--cappuccino);
+    white-space: nowrap;
 }
 
 nav ul {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     list-style: none;
-    gap: 25px;
-    margin: 0;
+    gap: 28px;
+}
+
+nav ul li a {
+    position: relative;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--caramel);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--cappuccino);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* 4. PAGE D'ACCUEIL */
+
+.hero {
+    min-height: 85vh;
+
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 60px;
+
+    padding: 70px 0;
+}
+
+.hero-content {
+    animation: fadeIn 1s ease both;
+}
+
+.eyebrow {
+    color: var(--caramel);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--cappuccino);
+    font-style: italic;
+}
+
+.hero h2 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--caramel);
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--caramel);
+}
+
+
+/* 5. BOUTONS */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--cappuccino);
+    color: var(--espresso);
+    border: 1px solid var(--cappuccino);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--latte);
+    border: 1px solid var(--caramel);
+}
+
+.btn-primary:hover {
+    background: var(--latte);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--ombre);
+}
+
+.btn-secondary:hover {
+    background: var(--chocolat);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--ombre);
+}
+
+
+/* 6. ILLUSTRATION PRINCIPALE */
+
+.hero-visual {
+    animation: fadeIn 1.4s ease both;
+}
+
+.illustration {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--chocolat);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-illustration {
+    min-height: 440px;
+    border-radius: 25px;
+    border: 1px solid var(--moka);
+
+    background-image:
+        url("images/accueil.png"),
+        radial-gradient(
+            circle at center,
+            #82624E,
+            #49372D
+        );
+
+    box-shadow: 0 15px 40px var(--ombre);
+}
+
+.placeholder-icon {
+    font-size: 90px;
+    animation: float 5s ease-in-out infinite;
+}
+
+
+/* 7. ANIMATIONS DÉCORATIVES */
+
+.sparkle {
+    position: absolute;
+    color: var(--cappuccino);
+    font-size: 24px;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.sparkle-one {
+    top: 15%;
+    left: 15%;
+}
+
+.sparkle-two {
+    top: 25%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.sparkle-three {
+    bottom: 20%;
+    left: 22%;
+    animation-delay: 2s;
+}
+
+.coffee {
+    position: absolute;
+    bottom: 35px;
+    right: 35px;
+    font-size: 55px;
+}
+
+.steam {
+    position: absolute;
+    width: 7px;
+    height: 28px;
+    top: -10px;
+
+    border-radius: 50%;
+    background: var(--latte);
+    filter: blur(4px);
+
+    animation: steam 3s ease-out infinite;
+}
+
+.steam-one {
+    left: 15px;
+}
+
+.steam-two {
+    left: 28px;
+    animation-delay: 1s;
+}
+
+.steam-three {
+    left: 40px;
+    animation-delay: 2s;
+}
+
+
+/* 8. SECTIONS GÉNÉRALES */
+
+.section {
+    padding: 80px 0;
+    border-top: 1px solid var(--moka);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: normal;
+    margin-bottom: 15px;
+    color: var(--cappuccino);
+}
+
+.section-heading p:not(.eyebrow) {
+    font-size: 15px;
+    color: var(--latte);
+}
+
+
+/* 9. SECTION À PROPOS */
+
+.about-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+
+    padding: 40px;
+    border-radius: 18px;
+
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    box-shadow: 0 8px 25px var(--ombre);
+}
+
+.about-icon {
+    flex-shrink: 0;
+    font-size: 50px;
+    padding: 20px;
+    background: var(--navigation);
+    border-radius: 15px;
+}
+
+.about-card h3 {
+    color: var(--cappuccino);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    margin-bottom: 18px;
+    line-height: 1.9;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* LISTE DES MISSIONS DE STAGE */
+
+.about-card ul {
+    list-style: none;
+    margin: 25px 0;
     padding: 0;
 }
 
-nav a {
-    color: #E2E8F0;
-    text-decoration: none;
-    transition: 0.3s;
+.about-card ul li {
+    position: relative;
+
+    padding: 15px 20px 15px 40px;
+    margin-bottom: 12px;
+
+    background: rgba(59, 44, 37, 0.4);
+    border: 1px solid var(--moka);
+    border-radius: 9px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
 }
 
-nav a:hover {
-    color: #38BDF8;
-    text-shadow: 0 0 10px #38BDF8;
+.about-card ul li::before {
+    content: "✧";
+    position: absolute;
+    left: 15px;
+    color: var(--cappuccino);
+    font-size: 18px;
+}
+
+.about-card ul li:hover {
+    transform: translateX(5px);
+    background: var(--navigation);
+}
+
+
+/* 10. CARTES DE COMPÉTENCES */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    border-radius: 15px;
+    padding: 25px;
+
+    box-shadow: 0 6px 18px var(--ombre);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--caramel);
+    box-shadow: 0 12px 30px var(--ombre);
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+
+    font-size: 27px;
+    background: var(--navigation);
+    border: 1px solid var(--moka);
+    border-radius: 12px;
+}
+
+.skill-card h3 {
+    color: var(--cappuccino);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+
+/* 11. BADGES TECHNOLOGIQUES */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tags span {
+    display: inline-block;
+
+    padding: 5px 10px;
+    background: var(--navigation);
+    color: var(--cappuccino);
+
+    border: 1px solid var(--moka);
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: background 0.3s ease;
+}
+
+.tags span:hover {
+    background: var(--espresso);
+}
+
+
+/* 12. CARTES DE PROJETS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px var(--ombre);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--caramel);
+    box-shadow: 0 15px 35px var(--ombre);
+}
+
+.project-image {
+    height: 210px;
+    border-bottom: 1px solid var(--moka);
+}
+
+.project-image .placeholder-icon {
+    font-size: 65px;
+}
+
+.infra-image {
+    background-image:
+        url("images/infrastructure.png"),
+        linear-gradient(135deg, #82624E, #49372D);
+}
+
+.linux-image {
+    background-image:
+        url("images/linux.png"),
+        linear-gradient(135deg, #674C3D, #3B2C25);
+}
+
+.backup-image {
+    background-image:
+        url("images/backup.png"),
+        linear-gradient(135deg, #82624E, #49372D);
+}
+
+.project-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.project-status {
+    display: inline-block;
+    align-self: flex-start;
+
+    padding: 5px 12px;
+    margin-bottom: 15px;
+
+    background: var(--navigation);
+    color: var(--cappuccino);
+
+    border: 1px solid var(--moka);
+    border-radius: 20px;
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.project-content h3 {
+    font-size: 23px;
+    color: var(--cappuccino);
+    margin-bottom: 15px;
+}
+
+.project-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.project-content .tags {
+    margin-top: auto;
+}
+
+.center {
+    text-align: center;
+    margin-top: 35px;
+}
+
+
+/* 13. CURRICULUM VITAE */
+
+.cv-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 45px;
+
+    text-align: center;
+
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px var(--ombre);
+}
+
+.cv-card .card-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 35px;
+}
+
+.cv-card h3 {
+    font-size: 30px;
+    color: var(--cappuccino);
+    margin-bottom: 12px;
+}
+
+.cv-card p {
+    margin-bottom: 18px;
+}
+
+.cv-card .project-status {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+
+/* 14. CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.contact-card {
+    display: block;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: var(--chocolat);
+    border: 1px solid var(--moka);
+    border-radius: 15px;
+
+    box-shadow: 0 6px 20px var(--ombre);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    background: var(--navigation);
+    border-color: var(--caramel);
+}
+
+.contact-card h3 {
+    color: var(--cappuccino);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    font-size: 14px;
+}
+
+
+/* 15. PIED DE PAGE */
+
+footer {
+    background: var(--navigation);
+    border-top: 1px solid var(--moka);
+
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--cappuccino);
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.copyright {
+    color: var(--caramel);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--cappuccino);
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--latte);
+}
+
+
+/* 16. DÉFINITION DES ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes steam {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.7);
+    }
+
+    30% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(1.5);
+    }
+}
+
+
+/* 17. ADAPTATION AUX TABLETTES */
+
+@media screen and (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    main {
+        padding: 0 25px;
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 35px;
+        padding: 60px 0;
+    }
+
+    .hero-illustration {
+        min-height: 350px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-card {
+        padding: 30px;
+        gap: 20px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+
+/* 18. ADAPTATION AUX TÉLÉPHONES */
+
+@media screen and (max-width: 600px) {
+
+    main {
+        padding: 0 18px;
+    }
+
+    nav ul {
+        gap: 10px 15px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-illustration {
+        min-height: 280px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .about-card h3 {
+        font-size: 23px;
+    }
+
+    .about-card ul li {
+        font-size: 14px;
+    }
+
+    .about-icon {
+        font-size: 35px;
+        padding: 12px;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .cv-card {
+        padding: 25px;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+}
+
+
+/* 19. ACCESSIBILITÉ DES ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
