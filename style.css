@@ -22,3 +22,46 @@ p {
     font-size: 18px;
     line-height: 1.6;
 }
+
+/* Barre de navigation */
+
+header {
+    background-color: #111827;
+    border-bottom: 1px solid #A855F7;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #A855F7;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #A855F7;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #E2E8F0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38BDF8;
+    text-shadow: 0 0 10px #38BDF8;
+}
